@@ -83,8 +83,8 @@
       type: 'binary',
       text: 'Radši byste vyhráli 100 milionů v loterii a žili tak dlouho, jak vám určil osud, anebo nevyhráli nic, ale měli šanci žít dvakrát déle?',
       options: [
-        { code: 'a', label: '100 milionů teď, osudová délka života', dx: 2,  dy: 6,  baseline_pct: 42.9 },
-        { code: 'b', label: 'Nic, ale dvakrát delší život',          dx: -2, dy: -6, baseline_pct: 57.1 }
+        { code: 'a', label: '100 milionů teď, stejně dlouhý život', dx: 2,  dy: 6,  baseline_pct: 42.9 },
+        { code: 'b', label: 'Nic, ale dvakrát delší život',         dx: -2, dy: -6, baseline_pct: 57.1 }
       ]
     },
     {
@@ -95,8 +95,8 @@
       options: [
         { code: 'a', label: 'Vstávám v sedm, kafe, mám plán dne',     dx: -5, dy: 5,  baseline_pct: null },
         { code: 'b', label: 'Volám kamarádovi: „Co dneska?"',          dx: 5,  dy: 5,  baseline_pct: null },
-        { code: 'c', label: 'Postel, kniha, snídaně se vleče',         dx: -5, dy: -5, baseline_pct: null },
-        { code: 'd', label: 'Jdu na trh, někoho tam stejně potkám',    dx: 5,  dy: -5, baseline_pct: null }
+        { code: 'c', label: 'Postel, kniha, dlouhá snídaně',           dx: -5, dy: -5, baseline_pct: null },
+        { code: 'd', label: 'Jdu na trh, někoho tam potkám',           dx: 5,  dy: -5, baseline_pct: null }
       ]
     },
     {
@@ -115,10 +115,10 @@
       type: 'multi4',
       text: 'Čtyřhodinová cesta vlakem, sám. Jak to strávíš?',
       options: [
-        { code: 'a', label: 'Notebook, dotahuju resty',                        dx: -4, dy: 6,  baseline_pct: null },
-        { code: 'b', label: 'Sluchátka, audiokniha, vlastní bublina',          dx: -5, dy: -3, baseline_pct: null },
-        { code: 'c', label: 'Dáš se do řeči s tím proti, kdo zajímavě vypadá', dx: 6,  dy: 4,  baseline_pct: null },
-        { code: 'd', label: 'Koukáš z okna, čas se rozpouští',                 dx: -3, dy: -5, baseline_pct: null }
+        { code: 'a', label: 'Notebook, dotahuju resty, práce',                    dx: -4, dy: 6,  baseline_pct: null },
+        { code: 'b', label: 'Sluchátka, audiokniha, vlastní svět',                dx: -5, dy: -3, baseline_pct: null },
+        { code: 'c', label: 'Dám se do řeči se spolucestujícím',                  dx: 6,  dy: 4,  baseline_pct: null },
+        { code: 'd', label: 'Koukám z okna, snažím se nudit a nedělat nic',       dx: -3, dy: -5, baseline_pct: null }
       ]
     },
     {
@@ -135,12 +135,12 @@
       id: 'q6_car_breakdown',
       source: 'original',
       type: 'multi4',
-      text: 'Auto ti uprostřed cesty zhasne. Co první?',
+      text: 'Auto se uprostřed cesty porouchá. Co uděláš jako první?',
       options: [
-        { code: 'a', label: 'Otevřeš kapotu. Něco snad poznáš',               dx: -6, dy: 6,  baseline_pct: null },
-        { code: 'b', label: 'Voláš asistenci, máš pojistku přesně na tohle',  dx: 4,  dy: 4,  baseline_pct: null },
-        { code: 'c', label: 'Voláš kamaráda, co se v autech vyzná',           dx: 6,  dy: 2,  baseline_pct: null },
-        { code: 'd', label: 'Sedneš si do trávy. Někdo se zastaví',           dx: 0,  dy: -7, baseline_pct: null }
+        { code: 'a', label: 'Otevřu kapotu. Třeba si něčeho všimnu',           dx: -6, dy: 6,  baseline_pct: null },
+        { code: 'b', label: 'Volám asistenci, přesně na tohle je pojistka',    dx: 4,  dy: 4,  baseline_pct: null },
+        { code: 'c', label: 'Volám kamarádovi, který se v autech vyzná',       dx: 6,  dy: 2,  baseline_pct: null },
+        { code: 'd', label: 'Sednu si do trávy, třeba někdo zastaví',          dx: 0,  dy: -7, baseline_pct: null }
       ]
     },
     {
@@ -159,10 +159,10 @@
       type: 'multi4',
       text: 'Když nemůžeš spát ve tři ráno, co děláš?',
       options: [
-        { code: 'a', label: 'Vstanu, něco udělám — uklidím, napíšu mail',  dx: -4, dy: 6,  baseline_pct: null },
-        { code: 'b', label: 'Knížku, podcast, čekám až to přejde',         dx: -5, dy: -4, baseline_pct: null },
-        { code: 'c', label: 'Píšu zprávu kamarádce v jiném časovém pásmu', dx: 6,  dy: 2,  baseline_pct: null },
-        { code: 'd', label: 'Ležím, nechám to být. Jednou ráno přijde',    dx: 0,  dy: -7, baseline_pct: null }
+        { code: 'a', label: 'Vstanu a něco začnu dělat (uklidím, napíšu mail)', dx: -4, dy: 6,  baseline_pct: null },
+        { code: 'b', label: 'Ležím a nervuju se, že budu ráno unavený',         dx: -5, dy: -3, baseline_pct: null },
+        { code: 'c', label: 'Ležím a jsem úplně v pohodě',                      dx: -5, dy: -6, baseline_pct: null },
+        { code: 'd', label: 'Zkouším vědecky doporučené metody, jak usnout',    dx: 4,  dy: 5,  baseline_pct: null }
       ]
     },
     {

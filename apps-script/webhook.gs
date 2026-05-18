@@ -66,10 +66,10 @@ const QUESTION_WEIGHTS = {
     b: { dx: -3, dy: -6 }
   },
   q8_three_am_sleepless: {
-    a: { dx: -4, dy: 6  },
-    b: { dx: -5, dy: -4 },
-    c: { dx: 6,  dy: 2  },
-    d: { dx: 0,  dy: -7 }
+    a: { dx: -4, dy: 6  }, // Vstanu a něco začnu dělat
+    b: { dx: -5, dy: -3 }, // Ležím a nervuju se
+    c: { dx: -5, dy: -6 }, // Ležím a jsem úplně v pohodě
+    d: { dx: 4,  dy: 5  }  // Zkouším vědecky doporučené metody
   },
   q9_boring_party: {
     a: { dx: 3,  dy: -7 },
