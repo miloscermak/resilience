@@ -149,7 +149,12 @@ function doGet(e) {
   try {
     const workshop_id = (e.parameter && e.parameter.w) || 'online';
     const rows = readSubmissions_(workshop_id);
-    return jsonResponse_({ ok: true, workshop_id: workshop_id, rows: rows });
+    return jsonResponse_({
+      ok: true,
+      workshop_id: workshop_id,
+      count: rows.length,
+      rows: rows
+    });
   } catch (err) {
     return jsonResponse_({ ok: false, error: String(err) });
   }

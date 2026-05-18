@@ -8,26 +8,60 @@ Plný kontext, design rozhodnutí a stav viz [`CLAUDE.md`](./CLAUDE.md).
 
 ## Stav
 
-**v0.1 — design hotový, čeká implementace frontendu.**
+**v0.2 — frontend hotový, čeká deploy.**
 
-Hotovo: definice otázek a vah, scoring funkce, Apps Script webhook skeleton, lokální test.
+Hotovo:
+- Definice otázek, scoring vah a archetypů (`src/questions.js`)
+- Frontend dotazník (`src/index.html`, `src/app.js`, `src/style.css`)
+- Live dashboard se scatter plotem (`src/dashboard.html`, `src/dashboard.js`, `src/dashboard.css`)
+- Admin start page s QR kódem (`src/start.html`, `src/start.js`, `src/start.css`)
+- Apps Script backend (`apps-script/webhook.gs`)
+- Lokální test scoringu (`scoring-test.cjs`)
+- Netlify config (`netlify.toml`)
 
-Chybí: forknutí frontendových souborů z EvalAI repa, deploy Apps Script + Netlify.
+Chybí:
+- Deploy Apps Script projektu + nový Google Sheet
+- Naplnit `src/config.js` (webhookUrl, dashboardJsonUrl)
+- Netlify site z `main` na subdoménu `*.inspiruj.se`
+- Smoke test end-to-end
+- Kalibrace vah z reálných dat
 
-## Quickstart pro lokální vývoj
+## Lokální vývoj
 
 ```bash
 # Sanity check scoringu
-node scoring-test.mjs
+node scoring-test.cjs
+
+# Otevřít dotazník v prohlížeči (DEV mód — payload jde do console)
+cd src && python3 -m http.server 8000
+# pak http://localhost:8000
 ```
 
-## Struktura
+V DEV módu (prázdný `webhookUrl` v `config.js`) frontend lokálně spočítá skóre a archetyp z `questions.js`, ale interpretation/virtue_note nahradí placeholderem.
 
-- `CLAUDE.md` — kontext projektu, design rozhodnutí, instrukce pro budoucí AI session
-- `src/questions.js` — definice 10 scoring otázek + Q11 VIA + Q12 demografie, scoring funkce
-- `apps-script/webhook.gs` — Apps Script backend (kopíruje se ručně do GAS editoru)
-- `scoring-test.mjs` — lokální Node test scoring formule
-- `src/` (TBD) — frontend HTML/JS/CSS (čeká na fork z EvalAI)
+## Deploy
+
+### 1. Apps Script + Google Sheet
+
+1. https://script.google.com → New project, name `Resilience`
+2. Code.gs → vlož obsah `apps-script/webhook.gs`
+3. Project Settings → Script Properties:
+   - `ANTHROPIC_API_KEY` = sk-ant-…
+   - `SHEET_ID` = ID nového Google Sheetu
+4. Deploy → New deployment → Web app → Execute as: me, Who has access: Anyone
+5. Zkopíruj deployment URL → `src/config.js` (`webhookUrl` i `dashboardJsonUrl`)
+
+### 2. Netlify
+
+1. New site from Git → vyber repo
+2. Build settings: publish dir `src`, žádný build command
+3. Custom subdoména na `*.inspiruj.se` (TBD)
+
+### 3. Workshop flow
+
+1. Otevři `/start` → zadej workshop ID (např. `cez-2026-06-15`)
+2. Zobraz QR účastníkům, přepni dashboard na druhý monitor
+3. Po skončení: export JSON / MD z dashboardu
 
 ## Konvence
 

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#b45309">
+  <title>Resilience — mapa účastníků</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body class="dashboard-body">
+  <header class="dash-header">
+    <div class="dash-title">
+      <strong>Resilience · mapa účastníků</strong>
+      <span id="workshop-label"></span>
+    </div>
+    <div class="dash-meta">
+      <span id="count">0 účastníků</span>
+      <button id="export-json-btn" class="btn-pill" title="Stáhnout všechna data jako JSON">JSON</button>
+      <button id="export-md-btn" class="btn-pill" title="Stáhnout přehled jako Markdown">MD</button>
+      <button id="refresh-btn" class="btn-icon" title="Obnovit">↻</button>
+    </div>
+  </header>
+
+  <main class="dash-main">
+    <div id="plot-wrap" class="plot-wrap">
+      <svg id="plot" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet"></svg>
+      <div id="tooltip" class="tooltip" hidden></div>
+    </div>
+
+    <aside class="legend">
+      <div class="quadrant-legend">
+        <div class="ql-row"><span class="ql-q tl"></span> Architekt <small>(vnitřní + akce)</small></div>
+        <div class="ql-row"><span class="ql-q tr"></span> Mobilizér <small>(vnější + akce)</small></div>
+        <div class="ql-row"><span class="ql-q bl"></span> Mudrc <small>(vnitřní + akceptace)</small></div>
+        <div class="ql-row"><span class="ql-q br"></span> Společník <small>(vnější + akceptace)</small></div>
+      </div>
+      <div class="archetype-key">
+        <small>Najetí myší na bod ukáže jméno, archetyp a obě zvolené ctnosti (přítel × nepřítel).</small>
+      </div>
+    </aside>
+  </main>
+
+  <div id="loading" class="loading" hidden>Načítám…</div>
+  <div id="error" class="error-banner" hidden></div>
+
+  <script src="config.js"></script>
+  <script src="questions.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

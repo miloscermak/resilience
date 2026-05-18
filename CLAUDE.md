@@ -10,18 +10,22 @@ Use case: na začátku workshopu Milos zobrazí QR kód, účastníci vyplní te
 
 ## Aktuální stav
 
-Fáze: **v0.1 — design hotový, čeká implementace.**
+Fáze: **v0.2 — frontend hotový, čeká deploy.**
 
 - [x] Design os, kvadrantů, archetypů (Architekt / Mudrc / Mobilizér / Společník)
 - [x] 10 scoring otázek vybraných (5 vlastních + 5 z PDF "20 ujetých otázek" s baseline daty z 1 600 odpovědí)
 - [x] Q11 VIA ctnosti: 8 ctností (Moudrost, Statečnost, Spravedlnost, Leadership, Mírnost, Víra, Naděje, Láska), výběr 1 přítel + 1 nepřítel
 - [x] Q12 demografie převzata z EvalAI
-- [x] Definice scoring vah (Δx, Δy) pro každou volbu v `src/questions.js`
-- [x] Skeleton `apps-script/webhook.gs` se scoring funkcí a Claude prompt strukturou
-- [x] Lokální `scoring-test.mjs` pro sanity check vah
-- [ ] **Frontend** — nutno forknout `src/index.html`, `src/app.js`, `src/style.css`, `src/dashboard.html`, `src/dashboard.js`, `src/start.html` z EvalAI repa a upravit pro resilience tématiku
-- [ ] **Apps Script deploy** — vytvořit nový GAS projekt, nový Google Sheet, vložit `webhook.gs`, nastavit Script Properties (`ANTHROPIC_API_KEY`)
-- [ ] **Netlify deploy** — nový site, subdoména (`*.inspiruj.se` — finální subdoménu vybere Milos později; v0.1 default Netlify URL stačí)
+- [x] Definice scoring vah (Δx, Δy) pro každou volbu v `src/questions.js` (UMD-style — `window.RESILIENCE` v prohlížeči, `module.exports` v Node)
+- [x] `apps-script/webhook.gs` se scoring funkcí, Claude prompt strukturou, doGet endpointem
+- [x] Lokální `scoring-test.cjs` pro sanity check vah (35 testů projde)
+- [x] **Frontend dotazník** (`src/index.html`, `src/app.js`, `src/style.css`) — state machine pro welcome → Q1..Q10 → Q11 friend → Q11 foe → Q12 demografie → result; auto-advance, VIA grid 2×4 s random pořadím, DEV mód funguje lokálně bez backendu
+- [x] **Dashboard** (`src/dashboard.html`, `src/dashboard.js`, `src/dashboard.css`) — SVG scatter plot s 4 kvadranty Architekt/Mudrc/Mobilizér/Společník, tooltip s VIA volbami, JSON/MD export, auto-refresh 10 s
+- [x] **Admin start page** (`src/start.html`, `src/start.js`, `src/start.css`) — QR generator, live counter polling
+- [x] `netlify.toml` převzat z EvalAI
+- [ ] **Apps Script deploy** — vytvořit nový GAS projekt, nový Google Sheet, vložit `webhook.gs`, nastavit Script Properties (`ANTHROPIC_API_KEY`, `SHEET_ID`)
+- [ ] **Naplnit `src/config.js`** — `webhookUrl` + `dashboardJsonUrl` po deploy Apps Scriptu
+- [ ] **Netlify deploy** — nový site, subdoména (`*.inspiruj.se` — finální subdoménu vybere Milos později; v0.2 default Netlify URL stačí)
 - [ ] **První ostrý test** na workshopu / online
 - [ ] **Kalibrace vah** z reálných dat (prahy kvadrantů, případně přerozdělení vah)
 
@@ -54,31 +58,32 @@ LLM v `interpretation` doporučuje akci z **diagonálního** kvadrantu — to je
 
 ---
 
-## Struktura repa (cílová, po implementaci frontendu)
+## Struktura repa
 
 ```
 resilience/
 ├── CLAUDE.md           # tento soubor
 ├── README.md           # quickstart
-├── netlify.toml        # ↓ TBD
-├── docs/
-│   └── design.md       # ↓ TBD — full design dokument
-├── src/                # frontend (TBD — forknout z EvalAI)
-│   ├── index.html
-│   ├── app.js
-│   ├── questions.js    # ✓ HOTOVO
-│   ├── style.css
-│   ├── dashboard.html
-│   ├── dashboard.js
+├── netlify.toml        # publish dir = src, /dashboard a /start hezké URL
+├── docs/               # TBD — full design dokument
+├── src/
+│   ├── index.html      # dotazník, načítá config.js + questions.js + app.js
+│   ├── app.js          # state machine welcome → Q1..Q10 → Q11 friend → Q11 foe → Q12 → result
+│   ├── questions.js    # UMD — window.RESILIENCE + module.exports; QUESTIONS, VIRTUES, scoring fns
+│   ├── style.css       # paleta amber, mobile-first
+│   ├── dashboard.html  # SVG scatter plot
+│   ├── dashboard.js    # render, tooltip s VIA volbami, JSON/MD export, auto-refresh 10 s
 │   ├── dashboard.css
-│   ├── start.html
-│   ├── start.js
+│   ├── start.html      # admin page s QR
+│   ├── start.js        # QR generator + counter polling
 │   ├── start.css
-│   └── config.js
+│   └── config.js       # webhookUrl + dashboardJsonUrl (zatím prázdné, čekají na Apps Script deploy)
 ├── apps-script/
-│   └── webhook.gs      # ✓ HOTOVO (skeleton)
-└── scoring-test.mjs    # ✓ HOTOVO
+│   └── webhook.gs      # doPost, doGet, scoring (mirror src/questions.js), Claude API, Sheet I/O
+└── scoring-test.cjs    # Node sanity check vah (35 testů)
 ```
+
+**Pozor na duplicitu vah:** Scoring weights jsou definované jak v `src/questions.js` (jako primární zdroj), tak v `apps-script/webhook.gs` (`QUESTION_WEIGHTS`). Při změně vah aktualizovat OBA soubory.
 
 ---
 
