@@ -9,8 +9,7 @@
  */
 
 window.RESILIENCE_CONFIG = {
-  // TODO: vyplnit po deploy Apps Script projektu
-  webhookUrl: '',
-  dashboardJsonUrl: '',
+  webhookUrl: 'https://script.google.com/macros/s/AKfycbz2NyMZ1HTPzNfNUIwRepMtHsklQ5DnPcEsebtRzAQuz0wDeKhppvOqfojzBoosN2vsvw/exec',
+  dashboardJsonUrl: 'https://script.google.com/macros/s/AKfycbz2NyMZ1HTPzNfNUIwRepMtHsklQ5DnPcEsebtRzAQuz0wDeKhppvOqfojzBoosN2vsvw/exec',
   version: '0.1.0'
 };
