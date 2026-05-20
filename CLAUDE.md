@@ -10,7 +10,7 @@ Use case: na začátku workshopu Milos zobrazí QR kód, účastníci vyplní te
 
 ## Aktuální stav
 
-Fáze: **v0.2 — frontend hotový, čeká deploy.**
+Fáze: **v0.2 — aplikace běží end-to-end, čeká Netlify deploy pro veřejné použití.**
 
 - [x] Design os, kvadrantů, archetypů (Architekt / Mudrc / Mobilizér / Společník)
 - [x] 10 scoring otázek vybraných (5 vlastních + 5 z PDF "20 ujetých otázek" s baseline daty z 1 600 odpovědí)
@@ -23,9 +23,9 @@ Fáze: **v0.2 — frontend hotový, čeká deploy.**
 - [x] **Dashboard** (`src/dashboard.html`, `src/dashboard.js`, `src/dashboard.css`) — SVG scatter plot s 4 kvadranty Architekt/Mudrc/Mobilizér/Společník, tooltip s VIA volbami, JSON/MD export, auto-refresh 10 s
 - [x] **Admin start page** (`src/start.html`, `src/start.js`, `src/start.css`) — QR generator, live counter polling
 - [x] `netlify.toml` převzat z EvalAI
-- [ ] **Apps Script deploy** — vytvořit nový GAS projekt, nový Google Sheet, vložit `webhook.gs`, nastavit Script Properties (`ANTHROPIC_API_KEY`, `SHEET_ID`)
-- [ ] **Naplnit `src/config.js`** — `webhookUrl` + `dashboardJsonUrl` po deploy Apps Scriptu
-- [ ] **Netlify deploy** — nový site, subdoména (`*.inspiruj.se` — finální subdoménu vybere Milos později; v0.2 default Netlify URL stačí)
+- [x] **Apps Script deploy** — GAS projekt `Resilience webhook`, Google Sheet `Resilience – data`, Script Properties (`ANTHROPIC_API_KEY`, `SHEET_ID`) nastaveny
+- [x] **Naplnit `src/config.js`** — webhook URL nastavená v obou polích
+- [ ] **Netlify deploy** — nový site, default `*.netlify.app` URL pro čtvrtek; vlastní `*.inspiruj.se` později
 - [ ] **První ostrý test** na workshopu / online
 - [ ] **Kalibrace vah** z reálných dat (prahy kvadrantů, případně přerozdělení vah)
 
@@ -188,6 +188,22 @@ K virtue_foe             V version
 
 ---
 
+## Živý deployment (stav k 2026-05-20)
+
+| Komponenta | Stav | Detail |
+|---|---|---|
+| **Apps Script projekt** | ✅ nasazený | název `Resilience webhook`, na Milošově Google účtu (`extracermak@gmail.com`) |
+| **Web app URL** | ✅ živá | `https://script.google.com/macros/s/AKfycbz2NyMZ1HTPzNfNUIwRepMtHsklQ5DnPcEsebtRzAQuz0wDeKhppvOqfojzBoosN2vsvw/exec` — slouží pro POST (submit) i GET (dashboard) |
+| **Google Sheet** | ✅ vytvořený | název `Resilience – data`, SHEET_ID v Script Properties |
+| **Script Properties** | ✅ nastavené | `ANTHROPIC_API_KEY` (vlastní klíč pro tento projekt), `SHEET_ID` |
+| **`src/config.js`** | ✅ naplněný | webhook URL v `webhookUrl` i `dashboardJsonUrl` |
+| **Smoke test** | ✅ prošel | end-to-end ověřeno 2026-05-20 — submit → scoring → Claude → zápis do Sheetu → result screen |
+| **Netlify** | ⏳ čeká | viz „Deploy → Netlify (TODO)" níž |
+
+**Pozor:** Web app URL je v gitu (`src/config.js`). To je v pořádku — sám o sobě nic neodhalí (Claude klíč ani Sheet data nejsou veřejné, jen agregovaný JSON). Workshop_id je obfuskace, ne autentizace; dashboard URL se nemá veřejně linkovat.
+
+---
+
 ## Workflow (po dostavbě)
 
 ### Development
@@ -196,9 +212,16 @@ K virtue_foe             V version
 - Před commitem: smoke test (vyplnit dotazník end-to-end, ověřit zápis do Sheetů, ověřit Claude odpověď).
 
 ### Deploy
-- **Frontend:** push do `main` → Netlify auto-deploy.
-- **Apps Script:** **manuální redeploy** vždy, když se mění `webhook.gs`. URL deploymentu zůstává stejná.
-- **Sheet schema:** přidání nového sloupce do existujícího sheetu Apps Script **neudělá sám** — nutné v Google Sheets ručně doplnit hlavičku.
+- **Frontend:** push do `main` → Netlify auto-deploy (až bude Netlify site připojený).
+- **Apps Script:** **manuální redeploy** vždy, když se mění `webhook.gs` (`Deploy → Manage deployments → tužka → Version: New version → Deploy`). URL deploymentu zůstává stejná, takže `config.js` se nemění.
+- **Sheet schema:** přidání nového sloupce do existujícího sheetu Apps Script **neudělá sám** — nutné v Google Sheets ručně doplnit hlavičku na správnou pozici.
+
+### Deploy → Netlify (TODO — další krok)
+1. https://app.netlify.com/start → **Import an existing project** → GitHub → vybrat resilience repo.
+2. Build settings: **Base directory** prázdné, **Build command** prázdné, **Publish directory** `src`.
+3. **Deploy site** → dostaneš `https://<random>.netlify.app`.
+4. Tu URL použij pro QR kód na `/start`. Vlastní subdoménu `*.inspiruj.se` lze nastavit kdykoli později (Domain settings).
+5. `netlify.toml` v repu už zařizuje hezké URL `/dashboard` a `/start` (bez `.html`).
 
 ### Workshop flow
 1. Milos otevře `/start.html` → zadá workshop_id (např. `cez-2026-06-15`)
